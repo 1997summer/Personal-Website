@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+</head>
+<body>
+    <div id="style-toolbar" class="style-toolbar" style="display: none;">
+        <div class="toolbar-section">
+            <label for="font-family">Font:</label>
+            <select id="font-family">
+                <option value="'Arial', sans-serif">Arial</option>
+                <option value="'Georgia', serif">Georgia</option>
+                <option value="'Courier New', monospace">Courier New</option>
+                <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                <option value="'Verdana', Geneva, sans-serif">Verdana</option>
+            </select>
+        </div>
+        <div class="toolbar-section">
+            <label for="font-size">Size:</label>
+            <input type="number" id="font-size" min="8" max="120" value="16">
+        </div>
+        <div class="toolbar-section">
+            <label for="font-color">Color:</label>
+            <input type="color" id="font-color" value="#ffffff">
+        </div>
+    </div>
+    <div id="parametric-background-container"></div>
+
+    <header>
+        <nav>
+            <div class="logo" data-key="logo-text"><img src="./picture/logo.svg" alt="JIACC Logo" style="height: 40px;"></div>
+            <ul>
+                <li><a href="#home">首页</a></li>
+                <li><a href="#work">作品</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 data-key="hero-title" data-editable="hero-title" class="section-title">你好，我是 <span class="highlight">你的名字</span></h1>
+                    <h2 data-key="hero-subtitle" data-editable="hero-subtitle">一位常驻 <span class="highlight">城市</span> 的产品设计师</h2>
+                    <p data-key="hero-description" data-editable="hero-description">我帮助企业实现其目标，设计以用户为中心的数字产品和互动体验。</p>
+                    <a href="#contact" class="cta-button">联系我</a>
+                </div>
+                <div class="hero-image-container" id="profile-image-upload-area">
+                    <img src="./picture/2.png" alt="Profile Picture" class="profile-image" id="profile-image-display">
+                    <input type="file" id="profile-image-input" accept="image/*" style="display: none;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Cropper Modal -->
+        <div id="cropper-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>裁剪图片</h2>
+                    <span class="close-button">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <img id="image-to-crop" src="" alt="Image for cropping">
+                </div>
+                <div class="modal-footer">
+                    <button id="crop-button" class="cta-button">裁剪</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="featured-work">
+            <h2 class="section-title" data-key="work-title" data-editable="work-title">精选作品</h2>
+            <div class="work-grid">
+                <a href="project-1.html" class="work-item">
+                    <img src="./picture/1.jpg" alt="Project 1">
+                    <h3>项目一：品牌重塑</h3>
+                </a>
+                <a href="#" class="work-item">
+                    <img src="./picture/3.jpg" alt="Project 2">
+                    <h3>项目二：移动应用设计</h3>
+                </a>
+                <a href="#" class="work-item">
+                    <img src="./picture/4.png" alt="Project 3">
+                    <h3>项目三：网页设计</h3>
+                </a>
+                <!-- Project items will be dynamically added here -->
+            </div>
+
+            <div id="add-project-section" class="add-project-section">
+                <h2 class="section-title">添加新项目</h2>
+                <form id="upload-form">
+                    <div class="form-group">
+                        <label for="project-title">项目标题:</label>
+                        <input type="text" id="project-title" name="project-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-image">项目图片:</label>
+                        <input type="file" id="project-image" name="project-image" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-video">项目视频 (可选):</label>
+                        <input type="file" id="project-video" name="project-video" accept="video/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-description">项目描述:</label>
+                        <textarea id="project-description" name="project-description" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">上传项目</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="visuals" class="visual-explorations">
+            <h2 class="section-title" data-key="visuals-title" data-editable="visuals-title">视觉探索</h2>
+            <div class="visuals-grid">
+                 <!-- Visual items will be dynamically added here -->
+            </div>
+        </section>
+
+        <section id="personal-projects" class="personal-projects">
+            <h2 class="section-title" data-key="personal-title" data-editable="personal-title">个人项目</h2>
+            <div class="personal-projects-grid">
+                <!-- Personal project items will be dynamically added here -->
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2 class="section-title" data-key="contact-title" data-editable="contact-title">联系我</h2>
+            <p data-key="contact-description" data-editable="contact-description">如果您正在寻找产品设计师或有合作意向，我目前可以接受新的工作机会。</p>
+            <a href="mailto:yourname@example.com" class="cta-button" data-key="contact-email-link">yourname@example.com</a>
+        </section>
+
+    <section id="background-controls" class="background-controls">
+                <h2 class="section-title">Background Controls</h2>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label for="particle-size">Particle Size</label>
+                        <input type="range" id="particle-size" min="1" max="10" value="3">
+                    </div>
+                    <div class="control-group">
+                        <label for="line-width">Line Width</label>
+                        <input type="range" id="line-width" min="0.1" max="5" step="0.1" value="1">
+                    </div>
+                    <div class="control-group">
+                        <label for="particle-density">Particle Density</label>
+                        <input type="range" id="particle-density" min="10" max="200" value="50">
+                    </div>
+                    <div class="control-group">
+                        <label for="background-width">Background Width</label>
+                        <input type="range" id="background-width" min="50" max="300" value="120">
+                    </div>
+                    <div class="control-group">
+                        <label for="particle-color">Particle Color</label>
+                        <input type="color" id="particle-color" value="#888888">
+                    </div>
+                    <div class="control-group">
+                        <label for="line-color">Line Color</label>
+                        <input type="color" id="line-color" value="#888888">
+                    </div>
+                </div>
+            </section>
+
+            <section id="3d-printing" class="three-d-printing">
+                <h2 class="section-title" data-editable="3d-printing-title">3D Printing Simulation</h2>
+                <div class="printing-container">
+                    <canvas id="print-canvas" width="600" height="200"></canvas>
+                    <div class="print-controls">
+                        <div class="control-group">
+                            <label for="print-text">Text to Print:</label>
+                            <input type="text" id="print-text" value="Hello">
+                        </div>
+                        <div class="control-group">
+                            <label for="print-color">Color:</label>
+                            <input type="color" id="print-color" value="#00aaff">
+                        </div>
+                        <div class="control-group">
+                            <label for="print-speed">Print Speed:</label>
+                            <input type="range" id="print-speed" min="1" max="10" value="5">
+                        </div>
+                        <div class="control-group">
+                            <label for="layer-height">Layer Height:</label>
+                            <input type="range" id="layer-height" min="0.1" max="1" step="0.1" value="0.2">
+                        </div>
+                        <div class="control-group">
+                            <label for="extrusion-rate">Extrusion Rate:</label>
+                            <input type="range" id="extrusion-rate" min="50" max="150" value="100">
+                        </div>
+                        <button id="start-print-btn">Start Printing</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+        <p data-key="footer-text">&copy; 2024 你的名字. 保留所有权利.</p>
+    </footer>
+
+    <script src="parametric-background.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
